@@ -8,10 +8,7 @@ matrix:
     - go: tip
 
 install:
-  - go get github.com/apcera/gnatsd
-  - go get -v ./...
-  - go build -v ./...
+  - export PATH=$HOME/gopath/bin:$PATH
 
 script:
-  - export PATH=$HOME/gopath/bin:$PATH
-  - go test -v ./...
+  - ./scripts/test
