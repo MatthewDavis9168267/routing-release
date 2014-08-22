@@ -1,7 +1,7 @@
 package autowire_test
 
 import (
-	"github.com/cloudfoundry-incubator/dropsonde/autowire"
+	"github.com/cloudfoundry/dropsonde/autowire"
 	. "github.com/onsi/ginkgo"
 	. "github.com/onsi/gomega"
 	"net/http"
@@ -29,7 +29,7 @@ var _ = Describe("Autowire", func() {
 				os.Setenv("DROPSONDE_DESTINATION", "")
 				autowire.Initialize()
 
-				Expect(autowire.Destination()).To(Equal("localhost:42420"))
+				Expect(autowire.Destination()).To(Equal("localhost:3457"))
 			})
 		})
 
@@ -56,26 +56,6 @@ var _ = Describe("Autowire", func() {
 			autowire.Initialize()
 
 			Expect(reflect.TypeOf(http.DefaultTransport).Elem().Name()).To(Equal("Transport"))
-		})
-
-		Describe("InstrumentedHandler", func() {
-			It("returns the given Handler with no changes", func() {
-				os.Setenv("DROPSONDE_ORIGIN", "")
-				fake := FakeHandler{}
-				autowire.Initialize()
-
-				Expect(autowire.InstrumentedHandler(fake)).To(Equal(fake))
-			})
-		})
-
-		Describe("InstrumentedRoundTripper", func() {
-			It("returns the given RoundTripper with no changes", func() {
-				fake := FakeRoundTripper{}
-				os.Setenv("DROPSONDE_ORIGIN", "")
-				autowire.Initialize()
-
-				Expect(autowire.InstrumentedRoundTripper(fake)).To(Equal(fake))
-			})
 		})
 	})
 })
