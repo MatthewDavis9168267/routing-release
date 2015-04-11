@@ -28,4 +28,10 @@ var _ = Describe(".Register", func() {
 		Expect(client.UpsertRoutesCallCount()).To(Equal(1))
 		Expect(client.UpsertRoutesArgsForCall(0)).To(Equal(routes))
 	})
+
+	It("fetches a token", func() {
+		routes := []db.Route{{}}
+		commands.Register(client, tokenFetcher, routes)
+		Expect(tokenFetcher.FetchTokenCallCount()).To(Equal(1))
+	})
 })
